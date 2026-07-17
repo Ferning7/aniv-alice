@@ -86,6 +86,8 @@
     aspect-ratio:3/2;
     cursor:pointer;
     touch-action:manipulation;
+    border-radius:14px;
+    overflow:hidden;
     filter:drop-shadow(0 24px 50px rgba(0,0,0,.5));
     transition:transform .4s cubic-bezier(.2,.9,.3,1.3), opacity .5s;
     animation:floaty 5s ease-in-out infinite;
@@ -114,6 +116,9 @@
     color:#a23b78;font-weight:800;font-size:clamp(15px,4.5vw,20px);letter-spacing:.3px}
   .env-hint{margin-top:18px;color:var(--ink-soft);font-size:14px;letter-spacing:.4px;
     text-align:center;animation:tw 2.2s infinite alternate}
+  .page-credit{position:fixed;left:0;right:0;bottom:calc(10px + var(--safe-b));
+    text-align:center;z-index:20;pointer-events:none;
+    font-size:11px;letter-spacing:1px;color:var(--ink-soft);opacity:.4}
 
   .opening .env-flap{transform:rotateX(180deg)}
   .opening .seal{opacity:0}
@@ -171,10 +176,13 @@
     background:linear-gradient(#ffd0e8,#ff9ecb)}
   .tier.bottom{bottom:8%;height:38%;background:linear-gradient(#c8a9ff,#a97bff)}
   .tier.top{bottom:44%;height:30%;left:16%;width:68%}
-  .frost{position:absolute;left:8%;width:84%;bottom:44%;height:14%;z-index:2;
-    background:radial-gradient(circle at 10% 0,#fff 18%,transparent 19%) repeat-x;
-    background-size:22px 22px;filter:drop-shadow(0 3px 0 #ffe3f1)}
-  .frost.top{left:16%;width:68%;bottom:72%}
+  /* icing drips, anchored to the pink tier so they never detach */
+  .tier.top::before,.tier.top::after{content:"";position:absolute;left:-3%;right:-3%;
+    height:15px;z-index:2;
+    background:radial-gradient(circle at 50% 0,#fff 46%,transparent 52%) repeat-x;
+    background-size:17px 15px;filter:drop-shadow(0 2px 1px rgba(255,150,200,.3))}
+  .tier.top::before{bottom:100%;margin-bottom:-13px;left:5%;right:5%}   /* icing on top edge */
+  .tier.top::after{top:100%;margin-top:-7px;left:-9%;right:-9%}  /* drip onto lower tier */
   .sprinkle{position:absolute;width:6px;height:6px;border-radius:2px;z-index:3;transform:rotate(20deg)}
 
   .candles{position:absolute;bottom:72%;left:16%;width:68%;height:40%;
@@ -199,7 +207,9 @@
   .tap-zone{position:absolute;inset:-14% -8%;z-index:5;cursor:pointer;touch-action:manipulation}
 
   /* ---------- BUTTONS ---------- */
-  .actions{display:flex;flex-direction:column;gap:11px;margin-top:24px}
+  .actions{display:none;flex-direction:column;gap:11px;margin-top:24px}
+  .actions.show{display:flex;animation:popIn .5s cubic-bezier(.2,.9,.3,1.4) both}
+  @keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
   .btn{font-family:var(--font);font-weight:800;font-size:16px;color:#26154f;
     border:none;border-radius:40px;padding:15px 22px;cursor:pointer;touch-action:manipulation;
     background:var(--rainbow);background-size:200% auto;
@@ -229,6 +239,37 @@
   .balloon.b2{top:-26px;right:-4px;background:radial-gradient(circle at 32% 28%,#fff8,transparent 40%),var(--c5);animation-delay:1.1s}
   .balloon.b3{top:28px;right:-16px;width:32px;height:42px;background:radial-gradient(circle at 32% 28%,#fff8,transparent 40%),var(--c4);animation-delay:.6s}
   .balloon.b4{top:22px;left:-18px;width:32px;height:42px;background:radial-gradient(circle at 32% 28%,#fff8,transparent 40%),var(--c7);animation-delay:1.5s}
+
+  /* ---------- BORBOLETAS ---------- */
+  .butterfly{position:fixed;width:34px;height:28px;z-index:55;pointer-events:none;
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.28))}
+  .butterfly::before{content:"";position:absolute;inset:0;transform-origin:center;
+    background:
+      radial-gradient(ellipse 9px 8px at 21% 28%, var(--w1) 72%, transparent 76%),
+      radial-gradient(ellipse 9px 8px at 79% 28%, var(--w1) 72%, transparent 76%),
+      radial-gradient(ellipse 7px 8px at 27% 75%, var(--w2) 72%, transparent 76%),
+      radial-gradient(ellipse 7px 8px at 73% 75%, var(--w2) 72%, transparent 76%);
+    animation:flap .24s ease-in-out infinite alternate}
+  .butterfly i{position:absolute;top:14%;left:50%;transform:translateX(-50%);
+    width:2.5px;height:64%;border-radius:3px;background:#3a2a5e;z-index:2}
+  .butterfly i::before,.butterfly i::after{content:"";position:absolute;top:-3px;width:5px;height:5px;
+    border:1.5px solid #3a2a5e;border-radius:50%;border-bottom:none;border-right:none}
+  .butterfly i::before{left:-4px;transform:rotate(-35deg)}
+  .butterfly i::after{right:-4px;transform:rotate(55deg)}
+  @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.66)}}
+
+  .bf1{--w1:var(--c7);--w2:var(--c6);left:15%;top:14%;animation:flyA 14s ease-in-out infinite}
+  .bf2{--w1:var(--c5);--w2:var(--c4);right:17%;top:20%;left:auto;animation:flyB 17s ease-in-out infinite;animation-delay:-4s}
+  .bf3{--w1:var(--c2);--w2:var(--c1);left:47%;top:27%;animation:flyC 20s ease-in-out infinite;animation-delay:-8s}
+  @keyframes flyA{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(34px,26px) rotate(8deg)}
+    50%{transform:translate(64px,-14px) rotate(-4deg)}75%{transform:translate(24px,40px) rotate(6deg)}
+    100%{transform:translate(0,0) rotate(-6deg)}}
+  @keyframes flyB{0%{transform:translate(0,0) rotate(5deg)}30%{transform:translate(-46px,34px) rotate(-8deg)}
+    55%{transform:translate(-20px,72px) rotate(4deg)}80%{transform:translate(-58px,24px) rotate(-5deg)}
+    100%{transform:translate(0,0) rotate(5deg)}}
+  @keyframes flyC{0%{transform:scale(.78) translate(0,0) rotate(-8deg)}25%{transform:scale(.78) translate(-40px,30px) rotate(6deg)}
+    50%{transform:scale(.78) translate(20px,64px) rotate(-4deg)}75%{transform:scale(.78) translate(46px,20px) rotate(8deg)}
+    100%{transform:scale(.78) translate(0,0) rotate(-8deg)}}
 
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001s!important;animation-iteration-count:1!important}
@@ -269,16 +310,14 @@
         <p class="instruction" id="instruction">Toque nas velinhas pra <b>apagar</b> 🌬️</p>
         <div class="cake">
           <div class="candles" id="candles"></div>
-          <div class="frost top"></div>
           <div class="tier top"></div>
-          <div class="frost"></div>
           <div class="tier bottom"></div>
           <div class="plate"></div>
           <div class="tap-zone" id="tapzone" title="Apague as velinhas!"></div>
         </div>
       </div>
 
-      <div class="actions">
+      <div class="actions" id="actions">
         <button class="btn" id="wishBtn">🌟 Fazer um pedido</button>
         <button class="btn ghost" id="relightBtn">🔥 Acender de novo</button>
       </div>
@@ -296,6 +335,12 @@
   </div>
 
   <canvas id="confetti"></canvas>
+
+  <div class="butterfly bf1"><i></i></div>
+  <div class="butterfly bf2"><i></i></div>
+  <div class="butterfly bf3"><i></i></div>
+
+  <div class="page-credit">Feito por Matheus</div>
 </div>
 
 <script>
@@ -326,7 +371,7 @@
   }
 
   /* ---- candles ---- */
-  const N=11;
+  const N=2;
   const candlesEl=document.getElementById("candles");
   const instruction=document.getElementById("instruction");
   const candleCols=["#ff6ba6","#6bc9ff","#ffd24d","#7bff9e","#c58bff","#ff8b6b"];
@@ -369,6 +414,7 @@
     lit=N; celebrated=false;
     instruction.innerHTML="Toque nas velinhas pra <b>apagar</b> 🌬️";
     document.getElementById("secret").classList.remove("open");
+    document.getElementById("actions").classList.remove("show");
   });
 
   /* ---- open envelope ---- */
@@ -428,7 +474,7 @@
       if(++k>4) clearInterval(iv);
     }, reduce?0:220);
     if(reduce) clearInterval(iv);
-    document.getElementById("secret").classList.add("open");
+    document.getElementById("actions").classList.add("show");
     melody();
   }
   function shootingStars(){
