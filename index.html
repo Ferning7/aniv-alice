@@ -145,12 +145,13 @@
 
   .title{font-size:clamp(30px,13vw,50px);font-weight:900;line-height:1.02;
     letter-spacing:-.5px;margin-bottom:2px;text-wrap:balance}
-  .name{
-    background:var(--rainbow);background-size:200% auto;
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:shine 5s linear infinite}
+  .name{display:inline-block}
   @keyframes shine{to{background-position:200% center}}
-  .letter{display:inline-block;animation:bounce 2.4s ease-in-out infinite}
+  .letter{display:inline-block;
+    background:var(--rainbow);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:bounce 2.4s ease-in-out infinite, shine 5s linear infinite}
   @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
   .badge{margin:16px auto 4px;width:98px;height:98px;border-radius:50%;
